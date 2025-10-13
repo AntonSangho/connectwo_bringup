@@ -38,9 +38,17 @@
 ### 2.1 Ubuntu Server 이미지 다운로드
 
 1. [Ubuntu 공식 사이트](https://cdimage.ubuntu.com/releases/20.04/release/)에서 ubuntu-20.04.5-preinstalled-server-arm64+raspi.img.xz다운로드
-   
+![ubuntu_image.png](../img/ubuntu_image.png)   
 
-2. **Raspberry Pi Imager** 다운로드 및 설치
+2. 다운로드 받은 이미지 압축 풀기 
+- window :  파일 선택하고 마우스 우클릭. 압축 해제 파일 선택. 
+- Linux : 
+   1. sudo apt install xz-utils
+   2. xz -d ubuntu-20.04.5-preinstalled-server-arm64+raspi.img.xz
+   3. ubuntu-20.04.5-preinstalled-server-arm64+rapi.img 생성된 것 확인 
+
+
+3. **Raspberry Pi Imager** 다운로드 및 설치
    - Windows: https://www.raspberrypi.com/software/
    - macOS: `brew install --cask raspberry-pi-imager`
    - Linux: `sudo apt install rpi-imager`
@@ -48,7 +56,7 @@
 ### 2.2 이미지 굽기
 
 1. Raspberry Pi Imager 실행
-2. **CHOOSE OS** → **Other general-purpose OS** → **Ubuntu** → **Ubuntu Server 20.04.5 LTS (64-bit)**
+2. **CHOOSE OS** → **Other general-purpose OS** → **Ubuntu** → **ubuntu-20.04.5-preinstalled-server-arm64+raspi.img**
 3. **CHOOSE STORAGE** → microSD 카드 선택
 4. **톱니바퀴 아이콘** 클릭하여 고급 설정
    - hostname: `ubuntu` (또는 원하는 이름)
@@ -210,9 +218,9 @@ source ~/.bashrc
 1. STM32 보드를 USB로 라즈베리파이에 연결
 2. 디바이스 확인:
    ```bash
-   ls /dev/ttyUSB* /dev/ttyACM*
+   ls /dev/ttyUSB* 
    ```
-   예상 결과: `/dev/ttyUSB0` 또는 `/dev/ttyACM0`
+   예상 결과: `/dev/ttyUSB0` 
 
 ### 6.2 포트 설정
 
@@ -225,7 +233,6 @@ nano ~/catkin_ws/src/connectwo_bringup/launch/connectwo_core.launch
 ```xml
 <param name="port" value="/dev/ttyUSB0"/>
 ```
-실제 포트 이름으로 변경 (예: `/dev/ttyACM0`)
 
 **방법 2: udev 규칙 설정 (영구적)**
 
@@ -377,36 +384,6 @@ GUI 설치 후 WiFi를 설정할 수 있습니다.
 1. 화면 우측 상단의 네트워크 아이콘 클릭
 2. WiFi 네트워크 선택
 3. 비밀번호 입력
-
-### 9.2 명령줄에서 WiFi 설정 (GUI 없는 경우)
-
-```bash
-# WiFi 어댑터 확인
-ip link show
-
-# nmcli로 WiFi 연결
-sudo nmcli device wifi connect "WiFi이름" password "비밀번호"
-
-# 또는 netplan 설정 (고급)
-sudo nano /etc/netplan/50-cloud-init.yaml
-```
-
-netplan 예시:
-```yaml
-network:
-  version: 2
-  wifis:
-    wlan0:
-      dhcp4: true
-      access-points:
-        "WiFi이름":
-          password: "비밀번호"
-```
-
-적용:
-```bash
-sudo netplan apply
-```
 
 ### 9.3 연결 확인
 
