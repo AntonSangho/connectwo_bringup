@@ -257,7 +257,7 @@ sudo reboot
 
 ### 자세한 문제 해결
 
-`[Doc/connectwo_setup_guide.md](/Doc/connectwo_setup_guide.md)` 참조
+- [Doc/connectwo_setup_guide.md](/Doc/connectwo_setup_guide.md) 참조
 
 ## 문서
 
