@@ -37,10 +37,8 @@
 
 ### 2.1 Ubuntu Server 이미지 다운로드
 
-1. [Ubuntu 공식 사이트](https://ubuntu.com/download/raspberry-pi)에서 다운로드
-   ```
-   Ubuntu Server 20.04.5 LTS (64-bit)
-   ```
+1. [Ubuntu 공식 사이트](https://cdimage.ubuntu.com/releases/20.04/release/)에서 ubuntu-20.04.5-preinstalled-server-arm64+raspi.img.xz다운로드
+   
 
 2. **Raspberry Pi Imager** 다운로드 및 설치
    - Windows: https://www.raspberrypi.com/software/
