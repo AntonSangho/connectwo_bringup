@@ -5,6 +5,11 @@
     Outputs fused odometry to /odometry/filtered
   -->
 
+  <!-- Static transform from base_footprint to imu_link -->
+  <!-- Adjust x, y, z values to match your robot's actual IMU position -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_imu"
+        args="0 0 0 0 0 0 base_footprint imu_link" />
+
   <node pkg="robot_localization" type="ekf_localization_node" name="ekf_localization" clear_params="true">
 
     <!-- EKF frequency (Hz) -->
@@ -42,10 +47,18 @@
                                     false, false, true,
                                     false, false, false]</rosparam>
 
+    <!-- Ignore TF for IMU (assume it's at base_footprint) -->
+    <param name="imu0_differential" value="false"/>
+    <param name="imu0_relative" value="false"/>
+    <param name="imu0_remove_gravitational_acceleration" value="true"/>
+
     <!-- Frame IDs -->
     <param name="odom_frame" value="odom"/>
     <param name="base_link_frame" value="base_footprint"/>
     <param name="world_frame" value="odom"/>
+
+    <!-- Don't publish TF (STM32 controller already publishes odom->base_footprint) -->
+    <param name="publish_tf" value="false"/>
 
     <!-- Process noise covariance (adjust these for tuning) -->
     <!-- Higher values = trust sensors less, trust model more -->
