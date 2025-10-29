@@ -140,9 +140,24 @@ source ~/.bashrc
 
 ### 기본 통신 테스트
 
+#### 표준 설정 (기본 포트 및 Baud Rate)
+
 ```bash
 roslaunch connectwo_bringup connectwo_core.launch
 ```
+
+#### 커스텀 포트/Baud Rate 사용
+
+다른 포트나 Baud Rate를 사용해야 하는 경우:
+
+```bash
+roslaunch connectwo_bringup connectwo_core.launch port:=/dev/ttyUSB0 baud:=230400
+```
+
+**파라미터**:
+- `port`: 시리얼 포트 (기본값: `/dev/Connectwo`)
+- `baud`: 통신 속도 (기본값: `57600`)
+- `multi_robot_name`: 멀티 로봇 환경에서 TF prefix (기본값: 빈 문자열)
 
 ### 키보드 제어
 
@@ -248,6 +263,22 @@ sudo reboot
 1. 포트 이름 확인
 2. STM32 펌웨어 확인 (Baud: 57600)
 3. USB 케이블 재연결
+
+### tf_prefix 파라미터 에러
+
+`[ERROR] Parameter ~tf_prefix does not exist` 에러가 발생하는 경우:
+
+**원인**: rosserial_python을 직접 실행할 때 `tf_prefix` 파라미터가 누락됨
+
+**해결 방법 (권장)**: launch 파일 사용
+```bash
+roslaunch connectwo_bringup connectwo_core.launch port:=/dev/ttyUSB0 baud:=230400
+```
+
+**대안**: 직접 실행 시 파라미터 추가
+```bash
+rosrun rosserial_python serial_node.py /dev/ttyUSB0 _baud:=230400 _tf_prefix:=""
+```
 
 ### RPLidar 연결 실패
 
