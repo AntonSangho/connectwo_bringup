@@ -40,12 +40,13 @@
                                      false, false, false]</rosparam>
 
     <!-- IMU configuration (/imu) -->
-    <!-- Use: ONLY yaw (orientation) - NOT angular velocity! -->
-    <!-- 2D robot: roll, pitch always 0, vyaw (g_z) is too noisy -->
+    <!-- Use: ONLY angular velocity (vyaw/g_z) - NOT orientation! -->
+    <!-- Orientation is absolute (magnetometer-based), but we need relative yaw from odometry -->
+    <!-- Angular velocity (gyro) helps correct yaw drift over time -->
     <rosparam param="imu0_config">[false, false, false,
+                                    false, false, false,
+                                    false, false, false,
                                     false, false, true,
-                                    false, false, false,
-                                    false, false, false,
                                     false, false, false]</rosparam>
 
     <!-- Ignore TF for IMU (assume it's at base_footprint) -->
@@ -58,8 +59,8 @@
     <param name="base_link_frame" value="base_footprint"/>
     <param name="world_frame" value="odom"/>
 
-    <!-- Don't publish TF (STM32 controller already publishes odom->base_footprint) -->
-    <param name="publish_tf" value="false"/>
+    <!-- Publish TF (EKF now manages odom->base_footprint transform for sensor fusion) -->
+    <param name="publish_tf" value="true"/>
 
     <!-- Process noise covariance (adjust these for tuning) -->
     <!-- Higher values = trust sensors less, trust model more -->
